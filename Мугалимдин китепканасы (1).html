@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Мугалимдин китепканасы</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&family=Onest:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#eef3f1;--ink:#16302b;--muted:#4d6660;--board:#1d3b35;--chalk:#f4f1e8;--accent:#f2c94c;--coral:#d9482b;--card:#fff;--line:#c9d8d3;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a18;--ink:#e6efec;--muted:#9bb3ac;--board:#173029;--card:#182623;--line:#2c4540;--coral:#ff7a5c}}
+:root[data-theme="dark"]{--bg:#101a18;--ink:#e6efec;--muted:#9bb3ac;--board:#173029;--card:#182623;--line:#2c4540;--coral:#ff7a5c}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Onest,system-ui,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"PT Serif",Georgia,serif;line-height:1.15;margin:0}
+.hero{background:var(--board);color:var(--chalk);padding:56px 0 64px;border-bottom:10px solid #8a5a35}
+.hero h1{font-size:clamp(34px,8vw,64px);max-width:14em}
+.hero p{max-width:34em;font-size:19px;opacity:.9;margin:18px 0 28px}
+.btn{display:inline-block;background:var(--accent);color:#2a2400;font-weight:600;padding:12px 22px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:600}
+.btn:focus-visible,a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+nav{display:flex;gap:18px;flex-wrap:wrap;padding:14px 0;font-size:15px}
+nav a{color:var(--chalk);opacity:.85}
+section{padding:56px 0}
+h2{font-size:clamp(26px,5vw,36px);margin-bottom:10px}
+.lead{color:var(--muted);max-width:36em;margin:0 0 28px}
+.tools{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+.tool h3{font-size:22px;margin-bottom:14px}
+.time{font:700 56px/1 "PT Serif",Georgia,serif;margin:6px 0 16px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row .btn{padding:8px 16px;font-size:15px}
+textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px;margin-bottom:12px}
+.pick{font:700 30px/1.2 "PT Serif",Georgia,serif;min-height:40px;color:var(--coral);margin:0 0 14px}
+.res{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.res a{display:block;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:8px;padding:16px;color:var(--ink);text-decoration:none}
+.res a:hover{border-left-color:var(--coral)}
+.res b{display:block;font-family:"PT Serif",Georgia,serif;font-size:19px}
+.res span{color:var(--muted);font-size:15px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 24px}
+.plan label{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.plan label:last-child{border:0}
+.plan input{width:20px;height:20px;accent-color:var(--coral)}
+.plan input:checked+span{text-decoration:line-through;color:var(--muted)}
+select{border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--bg);color:var(--ink);font:inherit}
+.grp{border-left:6px solid var(--accent);background:var(--bg);padding:8px 12px;margin-bottom:8px;border-radius:6px;font-size:15px}
+.grp b{font-family:"PT Serif",Georgia,serif;display:block}
+#att label{display:flex;gap:10px;align-items:center;padding:6px 0;cursor:pointer}
+#att input{width:20px;height:20px;accent-color:var(--coral)}
+.sc{overflow-x:auto;border-radius:10px}
+.sc table{border-collapse:collapse;width:100%;min-width:560px;background:var(--card)}
+.sc th,.sc td{border:1px solid var(--line);padding:0}
+.sc th{background:var(--board);color:var(--chalk);padding:8px;font-weight:500;font-size:15px}
+.sc td input{width:100%;border:0;padding:10px 8px;background:transparent;color:var(--ink);font:inherit;font-size:14px}
+.sc td.n{text-align:center;color:var(--muted);width:56px}
+footer{padding:32px 0;color:var(--muted);font-size:15px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <nav><a href="#aspaptar">Аспаптар</a><a href="#materialdar">Материалдар</a><a href="#tartip">Жумалык тартип</a><a href="#plan">Күндүн планы</a></nav>
+    <h1>Мугалимдин жумушун жеңилдеткен китепкана</h1>
+    <p>Сабакка даярдык, класстагы башкаруу жана ар күндүн иштери бир жерде. Убакытты тапшырмага эмес, окуучуларга жумшаңыз.</p>
+    <a class="btn" href="#aspaptar">Аспаптарды ачуу</a>
+  </div>
+</header>
+
+<main class="wrap">
+<section id="aspaptar">
+  <h2>Класстагы аспаптар</h2>
+  <p class="lead">Сабак учурунда колдонууга даяр эки жөнөкөй курал.</p>
+  <div class="tools">
+    <div class="tool">
+      <h3>Сабактын таймери</h3>
+      <div class="time" id="time" aria-live="off">10:00</div>
+      <div class="row">
+        <button class="btn" id="start">Баштоо</button>
+        <button class="btn alt" data-m="5">5 мин</button>
+        <button class="btn alt" data-m="10">10 мин</button>
+        <button class="btn alt" data-m="20">20 мин</button>
+      </div>
+    </div>
+    <div class="tool">
+      <h3>Окуучуну тандоо</h3>
+      <label for="names" class="lead" style="margin:0 0 8px;display:block;font-size:15px">Ар бир аты жаңы сапта</label>
+      <textarea id="names">Айгерим
+Бекзат
+Элмира
+Нурлан
+Чолпон</textarea>
+      <p class="pick" id="pick" aria-live="polite">Кимди чакырабыз?</p>
+      <button class="btn" id="go">Тандоо</button>
+    </div>
+    <div class="tool">
+      <h3>Топторго бөлүү</h3>
+      <p class="lead" style="margin:0 0 12px;font-size:15px">Жогорудагы тизмедеги окуучуларды кокус бөлөт.</p>
+      <div class="row" style="align-items:center;margin-bottom:12px">
+        <label for="gn">Топтун саны</label>
+        <select id="gn"><option>2</option><option selected>3</option><option>4</option><option>5</option></select>
+        <button class="btn" id="split">Бөлүү</button>
+      </div>
+      <div id="groups" aria-live="polite"></div>
+    </div>
+    <div class="tool">
+      <h3>Орточо баа</h3>
+      <label for="grades" class="lead" style="margin:0 0 8px;display:block;font-size:15px">Баалар боштук же үтүр менен</label>
+      <input id="grades" type="text" value="5 4 5 3 4" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink);font:inherit;margin-bottom:12px">
+      <p class="pick" id="avg" style="color:var(--ink)">Орточо: 4.20</p>
+      <button class="btn" id="calc">Эсептөө</button>
+    </div>
+    <div class="tool">
+      <h3>Катышуу</h3>
+      <div id="att" style="margin-bottom:12px"></div>
+      <p class="pick" id="cnt" style="color:var(--ink);font-size:22px">Келгени: 0</p>
+      <button class="btn alt" id="reset">Тизмени жаңылоо</button>
+    </div>
+  </div>
+</section>
+
+<section id="materialdar">
+  <h2>Даяр материалдар</h2>
+  <p class="lead">Сабак үчүн эң көп керек болгон бөлүмдөр.</p>
+  <div class="res">
+    <a href="#materialdar"><b>Сабак планы</b><span>Темага жараша шаблондор</span></a>
+    <a href="#materialdar"><b>Тесттер жана көз карандысыз иштер</b><span>5–11-класстар үчүн</span></a>
+    <a href="#materialdar"><b>Ата-энелер менен иш</b><span>Жыйналыштын үлгүлөрү</span></a>
+    <a href="#materialdar"><b>Класстык жетекчи папкасы</b><span>Журнал жана отчеттор</span></a>
+  </div>
+</section>
+
+<section id="tartip">
+  <h2>Жумалык сабак тартиби</h2>
+  <p class="lead">Уячаларга сабактын атын же классты жазыңыз. Жазгандарыңыз ушул шаймандын браузеринде сакталат.</p>
+  <div class="sc" id="sched"></div>
+  <div class="tools" style="margin-top:20px">
+    <div class="tool">
+      <h3>Каникулга чейин</h3>
+      <label for="vac" class="lead" style="margin:0 0 8px;display:block;font-size:15px">Каникул башталуучу күндү тандаңыз</label>
+      <input id="vac" type="date" style="border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--bg);color:var(--ink);font:inherit;margin-bottom:12px">
+      <p class="pick" id="vleft" style="color:var(--ink);font-size:24px">Күндү тандаңыз</p>
+    </div>
+    <div class="tool">
+      <h3>Үй тапшырмалары</h3>
+      <label for="hw" class="lead" style="margin:0 0 8px;display:block;font-size:15px">Класстар боюнча эскертмелер</label>
+      <textarea id="hw" style="min-height:120px;margin-bottom:0" placeholder="5-А: §12, 3-көнүгүү&#10;6-Б: өтүлгөндү кайталоо"></textarea>
+    </div>
+  </div>
+</section>
+
+<section id="plan">
+  <h2>Бүгүнкү күндүн планы</h2>
+  <p class="lead">Аткарганыңызды белгилеңиз.</p>
+  <div class="plan">
+    <label><input type="checkbox"><span>Сабак планын даярдоо</span></label>
+    <label><input type="checkbox"><span>Дептерлерди текшерүү</span></label>
+    <label><input type="checkbox"><span>Ата-энелерге кабар жөнөтүү</span></label>
+    <label><input type="checkbox"><span>Эртеңки сабакка материал даярдоо</span></label>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">Мугалимдер үчүн, мугалимдер менен бирге жасалган.</div></footer>
+
+<script>
+(function(){
+  var left=600,t=null,el=document.getElementById('time'),sb=document.getElementById('start');
+  function show(){var m=Math.floor(left/60),s=left%60;el.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s}
+  function stop(){clearInterval(t);t=null;sb.textContent='Баштоо'}
+  sb.onclick=function(){
+    if(t){stop();return}
+    if(left<=0)left=600;
+    sb.textContent='Токтотуу';
+    t=setInterval(function(){left--;show();if(left<=0){stop();el.textContent='Убакыт бүттү'}},1000);
+  };
+  document.querySelectorAll('[data-m]').forEach(function(b){
+    b.onclick=function(){stop();left=parseInt(b.dataset.m,10)*60;show()}
+  });
+  document.getElementById('go').onclick=function(){
+    var list=document.getElementById('names').value.split('\n').map(function(x){return x.trim()}).filter(Boolean);
+    var p=document.getElementById('pick');
+    p.textContent=list.length?list[Math.floor(Math.random()*list.length)]:'Алгач аттарды жазыңыз';
+  };
+  function names(){return document.getElementById('names').value.split('\n').map(function(x){return x.trim()}).filter(Boolean)}
+  document.getElementById('split').onclick=function(){
+    var l=names(),n=parseInt(document.getElementById('gn').value,10),out=document.getElementById('groups');
+    out.textContent='';
+    for(var i=l.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=l[i];l[i]=l[j];l[j]=x}
+    var g=[];for(var k=0;k<n;k++)g.push([]);
+    l.forEach(function(v,idx){g[idx%n].push(v)});
+    g.forEach(function(m,idx){var d=document.createElement('div');d.className='grp';var b=document.createElement('b');b.textContent=(idx+1)+'-топ';d.appendChild(b);d.appendChild(document.createTextNode(m.join(', ')));out.appendChild(d)});
+  };
+  function calc(){
+    var v=document.getElementById('grades').value.split(/[\s,;]+/).map(parseFloat).filter(function(x){return !isNaN(x)});
+    document.getElementById('avg').textContent=v.length?'Орточо: '+(v.reduce(function(a,b){return a+b},0)/v.length).toFixed(2):'Баа жазыңыз';
+  }
+  document.getElementById('calc').onclick=calc;
+  function att(){
+    var box=document.getElementById('att');box.textContent='';
+    names().forEach(function(n){
+      var lb=document.createElement('label'),cb=document.createElement('input'),sp=document.createElement('span');
+      cb.type='checkbox';cb.onchange=count;sp.textContent=n;lb.appendChild(cb);lb.appendChild(sp);box.appendChild(lb);
+    });
+    count();
+  }
+  function count(){
+    var all=document.querySelectorAll('#att input');
+    document.getElementById('cnt').textContent='Келгени: '+document.querySelectorAll('#att input:checked').length+' / '+all.length;
+  }
+  document.getElementById('reset').onclick=att;
+  function ls(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function ss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  var days=['Дүйшөмбү','Шейшемби','Шаршемби','Бейшемби','Жума'],data={};
+  try{data=JSON.parse(ls('sched')||'{}')}catch(e){data={}}
+  var h='<table><thead><tr><th>Сабак</th>'+days.map(function(d){return '<th>'+d+'</th>'}).join('')+'</tr></thead><tbody>';
+  for(var r=1;r<=6;r++){h+='<tr><td class="n">'+r+'</td>';for(var c=0;c<5;c++)h+='<td><input data-k="'+r+'-'+c+'" aria-label="'+days[c]+', '+r+'-сабак"></td>';h+='</tr>'}
+  var sc=document.getElementById('sched');sc.innerHTML=h+'</tbody></table>';
+  sc.querySelectorAll('input').forEach(function(i){
+    i.value=data[i.dataset.k]||'';
+    i.oninput=function(){data[i.dataset.k]=i.value;ss('sched',JSON.stringify(data))};
+  });
+  var vac=document.getElementById('vac'),vl=document.getElementById('vleft');
+  function left2(){
+    if(!vac.value){vl.textContent='Күндү тандаңыз';return}
+    var t=new Date();t.setHours(0,0,0,0);
+    var d=Math.round((new Date(vac.value+'T00:00:00')-t)/864e5);
+    vl.textContent=d>0?'Каникулга '+d+' күн калды':d===0?'Каникул бүгүн башталат':'Каникул башталып калды';
+  }
+  vac.value=ls('vac')||'';left2();
+  vac.onchange=function(){ss('vac',vac.value);left2()};
+  var hw=document.getElementById('hw');hw.value=ls('hw')||'';
+  hw.oninput=function(){ss('hw',hw.value)};
+  att();show();
+})();
+</script>
+</body>
+</html>
